@@ -67,6 +67,19 @@ The training dataset and baseline code are available now: see the
 <a href="https://github.com/anderspearson206/lunar-radiomap-challenge"><font color="blue">challenge repository</font></a>.
 <b>Registration deadline: December 10.</b> All dates are on the <a href="timeline.html">Timeline</a>.</p>
 
+<!-- DATASET UPDATE (December 2026): TX-height correction -->
+<div style="border: 2px solid #c0392b; border-left-width: 8px; padding: 1em 1.5em; margin: 1.5em 0;">
+<p style="margin-bottom: 0.5em;"><strong><font color="#c0392b">Dataset update (December 2026): transmitter height.</font></strong>
+The documentation stated that every transmitter sits 3 m above the terrain. In the simulations the actual height
+above the ground varies per sample (mean 2.46 m, range 1.18&ndash;3.69 m), due to a rounding error.</p>
+<p style="margin-bottom: 0;"><b>The radio maps, splits and scoring are unchanged, and no retraining is required.</b>
+The true per-sample TX heights are now available as an <b>optional</b> extra input
+(<code>train_tx_heights.csv</code>, <code>val_tx_heights.csv</code> on the
+<a href="https://www.kaggle.com/t/1e9cf1fa5c774010a6922e98abb60449"><font color="blue">Kaggle competition page</font></a>;
+<code>test_tx_heights.csv</code> ships with the test set on December 16).
+Details: <a href="dataset.html#txheight"><font color="blue">Dataset &amp; Instructions &rarr; Transmitter Height</font></a>.</p>
+</div>
+
 <p><strong>Join our <a href="https://discord.gg/4pm25VFqMx"><font color="red">challenge Discord server</font></a> for announcements and Q&amp;A! (updated link that should not expire, please email lunarradiomapchallenge@gmail.com if it does not work)</strong></p>
 
 											<header class="first major">

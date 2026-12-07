@@ -66,6 +66,14 @@
 
   <h3 align="center">The Lunar Radio Map Dataset</h3>
 
+<!-- DATASET UPDATE (December 2026): TX-height correction -->
+<div style="border: 2px solid #c0392b; border-left-width: 8px; padding: 1em 1.5em; margin: 1.5em 0;">
+<p style="margin-bottom: 0;"><strong><font color="#c0392b">Updated December 2026:</font></strong> the transmitter is
+<b>not</b> a fixed 3 m above the terrain, instead its true height varies per sample. The maps and scoring are unchanged, and
+per-sample TX heights are now available as an optional input. See <a href="#txheight"><font color="blue">Transmitter
+Height</font></a>. Updated passages on this page are marked <font color="#c0392b"><b>[Updated]</b></font>.</p>
+</div>
+
 <p>The dataset is distributed through Kaggle, and the challenge is partially run through a <b>Kaggle Code Competition</b>.
 The final evaluation is conducted privately by the organizers, not through Kaggle: see
 <a href="#submission">Final Submission</a>.</p>
@@ -74,7 +82,11 @@ The final evaluation is conducted privately by the organizers, not through Kaggl
 <a href="https://www.kaggle.com/t/1e9cf1fa5c774010a6922e98abb60449"><font color="blue">Kaggle competition page</font></a><br />
 <b>Challenge repository (dataloader, baseline, scoring script):</b> 
 <a href="https://github.com/anderspearson206/lunar-radiomap-challenge"><font color="blue">GitHub repository</font></a><br />
-<b>Full dataset documentation:</b> ships inside every archive as <code>README.md</code></p>
+<b>Full dataset documentation:</b> ships inside every archive as <code>README.md</code><br />
+<font color="#c0392b"><b>[Updated]</b></font> <b>Per-sample TX heights:</b> <code>train_tx_heights.csv</code> and
+<code>val_tx_heights.csv</code> on the Kaggle competition page, with a corrected <code>metadata.json</code> and
+<code>README.md</code>; <code>test_tx_heights.csv</code> ships with the test inputs. See
+<a href="#txheight">Transmitter Height</a>.</p>
 
 <p>The archives unpack into a single <code>LunarRM/</code> tree. The
 index files describe both bands in every archive. Verify what you downloaded against the published
@@ -157,8 +169,9 @@ Diffraction was explicitly disabled due to the exponential computational complex
 continuous, high-resolution terrain micro-edges. To mitigate ray-tracing null pixels, we applied Monte Carlo averaging over
 incrementing solver seeds. Remaining gaps were resolved using linear interpolation (415 MHz) or a static fill of exactly
 145.0 dB (5.8 GHz), which left much larger contiguous voids than interpolation could sensibly bridge. <b>Gap-filled
-pixels are excluded from scoring</b>; see <a href="#masks">Validity Masks and Scoring</a> below. For all simulations, the
-TX height is set at 3 m above the local terrain contour. The RX is measured as an isotropic probe sampled on a mesh
+pixels are excluded from scoring</b>; see <a href="#masks">Validity Masks and Scoring</a> below.
+<font color="#c0392b"><b>[Updated]</b></font> The TX was placed nominally 3 m above the local terrain, the actual height
+varies per sample (mean 2.46 m, range 1.18&ndash;3.69 m), see <a href="#txheight">Transmitter Height</a>. The RX is measured as an isotropic probe sampled on a mesh
 surface exactly 1 m above the terrain contour, which is then linearly interpolated onto a regular 256 &times; 256 grid. We
 trace the ray path up to a maximum depth of 100 interactions, simulating 4 &times; 10<sup>9</sup> rays per transmitter. The TX
 parameters were set as a single isotropic antenna element with vertical polarization.</p>
@@ -182,7 +195,71 @@ parameters were set as a single isotropic antenna element with vertical polariza
 		stratify by fill level.</li>
 	<li><code>metadata.json</code> with units, value ranges, normalization bounds and the full simulation parameters, and
 		<code>lunar_dataset.py</code>, a reference PyTorch dataloader.</li>
+	<li><font color="#c0392b"><b>[Updated]</b></font> <code>&lt;split&gt;_tx_heights.csv</code>, the actual transmitter
+		height of every sample (optional input, see <a href="#txheight">Transmitter Height</a>).</li>
 </ul>
+
+  <h3 align="center"><a id="txheight"></a><font color="#c0392b">[Updated]</font> Transmitter Height (correction, December 2026)</h3>
+
+<p>The transmitter was <b>not</b> placed exactly 3 m above the terrain, as the documentation originally stated. Due
+	 to a rounding error in the simulation, the actual height above the ground under the TX varies per sample:</p>
+
+<table align="center">
+  <tr>
+    <td align="center">&nbsp;</td>
+    <td align="center"><b>TX height above terrain</b></td>
+  </tr>
+  <tr>
+    <td align="center">Mean / median</td>
+    <td align="center">2.46 m / 2.47 m</td>
+  </tr>
+  <tr>
+    <td align="center">5th &ndash; 95th percentile</td>
+    <td align="center">1.97 &ndash; 2.95 m</td>
+  </tr>
+  <tr>
+    <td align="center">Range</td>
+    <td align="center">1.18 &ndash; 3.69 m</td>
+  </tr>
+</table>
+
+<p><b>The radio maps, masks, splits and scoring are unchanged.</b> The maps were always simulated with these heights, so
+only their description was wrong. Train, validation and test were generated identically, with the same height
+distribution, so existing models remain valid and <b>no retraining is required</b>.</p>
+
+<p>The actual height of every transmitter, computed exactly from the simulation meshes, is now provided as
+<code>&lt;split&gt;_tx_heights.csv</code>: <code>train_tx_heights.csv</code> and <code>val_tx_heights.csv</code> on the
+<a href="https://www.kaggle.com/t/1e9cf1fa5c774010a6922e98abb60449">Kaggle competition page</a>. Each file has one row per sample, in the same
+order as the split index (<code>train_index.csv</code> / <code>val_index.csv</code>; <code>test/index.csv</code> in
+the test release):</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><b>Column</b></td>
+    <td align="center"><b>Meaning</b></td>
+  </tr>
+  <tr>
+    <td align="center"><code>sample_id</code></td>
+    <td>Matches the split index, same row order</td>
+  </tr>
+  <tr>
+    <td align="center"><code>tx_z_m</code></td>
+    <td>TX z in the heightmap frame (metres above the tile minimum, same frame as the heightmap)</td>
+  </tr>
+  <tr>
+    <td align="center"><code>tx_agl_m</code></td>
+    <td>TX height above the terrain directly below it</td>
+  </tr>
+</table>
+
+<p>Using these heights as an additional model input is <b>optional and allowed</b>. The corrected
+<code>metadata.json</code> (<code>tx_height_m_agl</code> is now <code>null</code>, with
+<code>tx_height_nominal_m_agl: 3.0</code> and an explanatory <code>tx_height_note</code>) and <code>README.md</code>
+are published alongside.</p>
+
+<pre><code>import pandas as pd
+h = pd.read_csv("train_tx_heights.csv")   # row i  &lt;-&gt;  row i of train_index.csv
+tx_agl = h["tx_agl_m"].to_numpy()          # (test: test_tx_heights.csv &lt;-&gt; test/index.csv)</code></pre>
 
   <h3 align="center"><a id="masks"></a>Validity Masks and Scoring</h3>
 
@@ -253,7 +330,8 @@ toward a constant. All-pixel RMSE is reported alongside the ranking metric as a 
 	<li>Download the dataset from the <a href="https://www.kaggle.com/t/1e9cf1fa5c774010a6922e98abb60449">Kaggle competition page</a> and the provided example code from the <a href="https://github.com/anderspearson206/lunar-radiomap-challenge">challenge repository</a>, e.g., the
 		data loaders and modules of the presented baseline methods.</li>
 	<li>Develop data-driven PL inference methods using the presented dataset. Participants can make use of the input
-		images to extract additional features. The authors are encouraged to use data augmentation techniques, and a
+		images to extract additional features. <font color="#c0392b"><b>[Updated]</b></font> The per-sample TX heights
+		(<a href="#txheight">Transmitter Height</a>) may also be used as an input. The authors are encouraged to use data augmentation techniques, and a
 		default augmentation pipeline is provided with the dataset. <b>Train against the validity masks</b> so that
 		gap-filled pixels do not influence your loss, and <b>report validation results on the frozen validation split</b>
 		that ships with the data.</li>
@@ -267,7 +345,8 @@ toward a constant. All-pixel RMSE is reported alongside the ranking metric as a 
   <h3 align="center"><a id="submission"></a>Final Submission</h3>
 
 <p>The final evaluation is executed by the organizers, off Kaggle. The test inputs are released on <b>December 16</b> with
-their ground truth withheld, and submissions are due on <b>December 20</b>.</p>
+their ground truth withheld, and submissions are due on <b>December 20</b>.
+<font color="#c0392b"><b>[Updated]</b></font> The test release includes <code>test_tx_heights.csv</code>.</p>
 
 <p><b>Train your final model on the Train + Val sets</b>, which is all of the currently released data, and then use it to
 predict the test set radio maps. Validation scores should come from a model trained on the training split alone, before

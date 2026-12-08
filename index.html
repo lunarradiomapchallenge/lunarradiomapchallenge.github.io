@@ -73,10 +73,11 @@ The training dataset and baseline code are available now: see the
 The documentation stated that every transmitter sits 3 m above the terrain. In the simulations the actual height
 above the ground varies per sample (mean 2.46 m, range 1.18&ndash;3.69 m), due to a rounding error.</p>
 <p style="margin-bottom: 0;"><b>The radio maps, splits and scoring are unchanged, and no retraining is required.</b>
-The true per-sample TX heights are now available as an <b>optional</b> extra input
+The true per-sample TX heights are now available as an <b>optional, but highly recommended</b> extra input
 (<code>train_tx_heights.csv</code>, <code>val_tx_heights.csv</code> on the
 <a href="https://www.kaggle.com/t/1e9cf1fa5c774010a6922e98abb60449"><font color="blue">Kaggle competition page</font></a>;
-<code>test_tx_heights.csv</code> ships with the test set on December 16).
+<code>test_tx_heights.csv</code> ships with the test set on December 16). Using them keeps the comparison between
+methods fair, and the accurate heights should only help performance.
 Details: <a href="dataset.html#txheight"><font color="blue">Dataset &amp; Instructions &rarr; Transmitter Height</font></a>.</p>
 </div>
 

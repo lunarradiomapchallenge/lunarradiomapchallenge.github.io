@@ -225,12 +225,14 @@ parameters were set as a single isotropic antenna element with vertical polariza
 
 <p><b>The radio maps, masks, splits and scoring are unchanged.</b> The maps were always simulated with these heights, so
 only their description was wrong. Train, validation and test were generated identically, with the same height
-distribution, so existing models remain valid and <b>no retraining is required</b>.</p>
+distribution, so existing models remain valid and no retraining is required. However, <b>we highly recommend using the updated dataset
+with the accurate TX heights</b>, so that the comparison between methods is fair. The accurate TX heights should only
+help performance, so using them is in the best interest of all participants.</p>
 
 <p>The actual height of every transmitter, computed exactly from the simulation meshes, is now provided as
 <code>&lt;split&gt;_tx_heights.csv</code>: <code>train_tx_heights.csv</code> and <code>val_tx_heights.csv</code> on the
 <a href="https://www.kaggle.com/t/1e9cf1fa5c774010a6922e98abb60449">Kaggle competition page</a>. Each file has one row per sample, in the same
-order as the split index (<code>train_index.csv</code> / <code>val_index.csv</code>; <code>test/index.csv</code> in
+order as the split index (<code>train_index.csv</code> / <code>val_index.csv</code>; <code>test_index.csv</code> in
 the test release):</p>
 
 <table align="center">
@@ -259,7 +261,7 @@ are published alongside.</p>
 
 <pre><code>import pandas as pd
 h = pd.read_csv("train_tx_heights.csv")   # row i  &lt;-&gt;  row i of train_index.csv
-tx_agl = h["tx_agl_m"].to_numpy()          # (test: test_tx_heights.csv &lt;-&gt; test/index.csv)</code></pre>
+tx_agl = h["tx_agl_m"].to_numpy()          # (test: test_tx_heights.csv &lt;-&gt; test_index.csv)</code></pre>
 
   <h3 align="center"><a id="masks"></a>Validity Masks and Scoring</h3>
 
@@ -344,9 +346,23 @@ toward a constant. All-pixel RMSE is reported alongside the ranking metric as a 
 
   <h3 align="center"><a id="submission"></a>Final Submission</h3>
 
+<p><font color="#c0392b"><b>[New]</b></font> <b>Final submission instructions:</b>
+<a href="First_Lunar_Pathloss_GC_Final_Submission_instructions_final_draft.pdf" target="_blank"><font color="blue">PDF</font></a>.
+They cover the trial submission (due December 14), the submission wrapper, what to send, the rules and the scoring, and take
+precedence over the summary below.</p>
+
+<object data="First_Lunar_Pathloss_GC_Final_Submission_instructions_final_draft.pdf" type="application/pdf"
+	style="width: 100%; height: 800px; border: 1px solid #ccc;">
+	<p>Your browser cannot show the PDF here.
+	<a href="First_Lunar_Pathloss_GC_Final_Submission_instructions_final_draft.pdf">Download the final submission instructions</a>.</p>
+</object>
+
 <p>The final evaluation is executed by the organizers, off Kaggle. The test inputs are released on <b>December 16</b> with
 their ground truth withheld, and submissions are due on <b>December 20</b>.
-<font color="#c0392b"><b>[Updated]</b></font> The test release includes <code>test_tx_heights.csv</code>.</p>
+<font color="#c0392b"><b>[Updated]</b></font> The test release includes <code>test_tx_heights.csv</code>.
+<b>We highly recommend using the updated dataset with the accurate TX heights</b>, so that the
+comparison between methods is fair. The accurate TX heights should only help performance, so using them is in the best
+interest of all participants.</p>
 
 <p><b>Train your final model on the Train + Val sets</b>, which is all of the currently released data, and then use it to
 predict the test set radio maps. Validation scores should come from a model trained on the training split alone, before

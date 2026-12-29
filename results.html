@@ -15,7 +15,7 @@
         td,
         th {
             border: 1px solid;
-            padding: 20px;
+            padding: 6px 14px;
         }
     </style>
 	</head>
@@ -66,31 +66,361 @@
 
   <h3 align="center">Results</h3>
 
-<p align="center"><em>The results of the First Lunar Pathloss Radio Map Prediction Challenge will be announced here after the
-submission deadline.</em></p>
-
-<!--
-	Ranking table template. RMSE in dB over valid (ray-traced) pixels only -- gap-filled
-	pixels are excluded, see dataset.html. The final score is obtained by normalizing the
-	masked RMSE across all participating teams and computing the combined sum (50% / 50%).
-
-	Baseline for reference: RadioWNet, masked loss -- 4.66 dB (415 MHz), 6.28 dB (5.8 GHz).
-
 <table align="center">
   <tr>
-    <td align="center"><br> <b>Team</b></td>
-    <td align="center"><b>Task 1</b> <br> <b>415 MHz</b></td>
-    <td align="center"><b>Task 2</b> <br> <b>5.8 GHz</b></td>
-    <td align="center"><b>Final</b> <br> <b>(Normalized sum)</b></td>
+    <td align="center"><b>Rank</b></td>
+    <td align="center"><b>Team</b></td>
+    <td align="center"><b>415 MHz</b><br><b>RMSE (dB)</b></td>
+    <td align="center"><b>5.8 GHz</b><br><b>RMSE (dB)</b></td>
+    <td align="center"><b>Final score</b></td>
   </tr>
   <tr>
-    <td align="center"><b>Team name</b></td>
-    <td align="center">-</td>
-    <td align="center">-</td>
-    <td align="center"><b>-</b></td>
+    <td align="center">1</td>
+    <td align="center">CC</td>
+    <td align="center">0.801</td>
+    <td align="center">0.882</td>
+    <td align="center"><b>2.000</b></td>
+  </tr>
+  <tr>
+    <td align="center">2</td>
+    <td align="center">OpenMaxwell</td>
+    <td align="center">0.860</td>
+    <td align="center">0.943</td>
+    <td align="center"><b>2.143</b></td>
+  </tr>
+  <tr>
+    <td align="center">3</td>
+    <td align="center">IIITD</td>
+    <td align="center">0.922</td>
+    <td align="center">1.019</td>
+    <td align="center"><b>2.307</b></td>
+  </tr>
+  <tr>
+    <td align="center">4</td>
+    <td align="center">VialabHit</td>
+    <td align="center">0.996</td>
+    <td align="center">1.081</td>
+    <td align="center"><b>2.468</b></td>
+  </tr>
+  <tr>
+    <td align="center">5</td>
+    <td align="center">WaveDance</td>
+    <td align="center">1.058</td>
+    <td align="center">1.073</td>
+    <td align="center"><b>2.537</b></td>
+  </tr>
+  <tr>
+    <td align="center">6</td>
+    <td align="center">BRATLAB<sup>*</sup></td>
+    <td align="center">1.198</td>
+    <td align="center">1.117</td>
+    <td align="center"><b>2.762</b></td>
+  </tr>
+  <tr>
+    <td align="center">7</td>
+    <td align="center">EVY<sup>*</sup></td>
+    <td align="center">1.145</td>
+    <td align="center">1.176</td>
+    <td align="center"><b>2.762</b></td>
+  </tr>
+  <tr>
+    <td align="center">8</td>
+    <td align="center">418Room</td>
+    <td align="center">1.060</td>
+    <td align="center">1.295</td>
+    <td align="center"><b>2.791</b></td>
+  </tr>
+  <tr>
+    <td align="center">9</td>
+    <td align="center">HNU-RadioMap</td>
+    <td align="center">1.097</td>
+    <td align="center">1.332</td>
+    <td align="center"><b>2.879</b></td>
+  </tr>
+  <tr>
+    <td align="center">10</td>
+    <td align="center">Zhongsheng Fang</td>
+    <td align="center">1.154</td>
+    <td align="center">1.405</td>
+    <td align="center"><b>3.033</b></td>
+  </tr>
+  <tr>
+    <td align="center">11</td>
+    <td align="center">s0ra</td>
+    <td align="center">1.280</td>
+    <td align="center">1.295</td>
+    <td align="center"><b>3.065</b></td>
+  </tr>
+  <tr>
+    <td align="center">12</td>
+    <td align="center">Whu_Ning</td>
+    <td align="center">1.383</td>
+    <td align="center">1.376</td>
+    <td align="center"><b>3.286</b></td>
+  </tr>
+  <tr>
+    <td align="center">13</td>
+    <td align="center">Gugugaga</td>
+    <td align="center">2.018</td>
+    <td align="center">2.139</td>
+    <td align="center"><b>4.944</b></td>
+  </tr>
+  <tr>
+    <td align="center">14</td>
+    <td align="center">dalab</td>
+    <td align="center">2.028</td>
+    <td align="center">2.135</td>
+    <td align="center"><b>4.952</b></td>
+  </tr>
+  <tr>
+    <td align="center">15</td>
+    <td align="center">TeamRumik</td>
+    <td align="center">2.024</td>
+    <td align="center">2.145</td>
+    <td align="center"><b>4.958</b></td>
+  </tr>
+  <tr>
+    <td align="center">16</td>
+    <td align="center">mujica</td>
+    <td align="center">2.057</td>
+    <td align="center">2.163</td>
+    <td align="center"><b>5.020</b></td>
+  </tr>
+  <tr>
+    <td align="center">17</td>
+    <td align="center">Nucleo</td>
+    <td align="center">2.062</td>
+    <td align="center">2.187</td>
+    <td align="center"><b>5.053</b></td>
+  </tr>
+  <tr>
+    <td align="center">18</td>
+    <td align="center">Iron-Jobes</td>
+    <td align="center">2.067</td>
+    <td align="center">2.205</td>
+    <td align="center"><b>5.079</b></td>
+  </tr>
+  <tr>
+    <td align="center">19</td>
+    <td align="center">LunarPath</td>
+    <td align="center">2.105</td>
+    <td align="center">2.205</td>
+    <td align="center"><b>5.127</b></td>
+  </tr>
+  <tr>
+    <td align="center">20</td>
+    <td align="center">zhimolin520</td>
+    <td align="center">2.106</td>
+    <td align="center">2.211</td>
+    <td align="center"><b>5.134</b></td>
+  </tr>
+  <tr>
+    <td align="center">21</td>
+    <td align="center">MetaCircle</td>
+    <td align="center">2.126</td>
+    <td align="center">2.271</td>
+    <td align="center"><b>5.227</b></td>
+  </tr>
+  <tr>
+    <td align="center">22</td>
+    <td align="center">QGeo</td>
+    <td align="center">2.151</td>
+    <td align="center">2.248</td>
+    <td align="center"><b>5.233</b></td>
+  </tr>
+  <tr>
+    <td align="center">23</td>
+    <td align="center">cici</td>
+    <td align="center">2.195</td>
+    <td align="center">2.224</td>
+    <td align="center"><b>5.261</b></td>
+  </tr>
+  <tr>
+    <td align="center">24</td>
+    <td align="center">shuaishao</td>
+    <td align="center">2.156</td>
+    <td align="center">2.284</td>
+    <td align="center"><b>5.280</b></td>
+  </tr>
+  <tr>
+    <td align="center">25</td>
+    <td align="center">Lexxxxx</td>
+    <td align="center">2.144</td>
+    <td align="center">2.348</td>
+    <td align="center"><b>5.337</b></td>
+  </tr>
+  <tr>
+    <td align="center">26</td>
+    <td align="center">The Eternal Wave</td>
+    <td align="center">2.148</td>
+    <td align="center">2.344</td>
+    <td align="center"><b>5.338</b></td>
+  </tr>
+  <tr>
+    <td align="center">27</td>
+    <td align="center">JHU-Lunar</td>
+    <td align="center">2.186</td>
+    <td align="center">2.335</td>
+    <td align="center"><b>5.376</b></td>
+  </tr>
+  <tr>
+    <td align="center">28</td>
+    <td align="center">SemyonZarutskiy</td>
+    <td align="center">2.221</td>
+    <td align="center">2.314</td>
+    <td align="center"><b>5.396</b></td>
+  </tr>
+  <tr>
+    <td align="center">29</td>
+    <td align="center">FrosterMoon</td>
+    <td align="center">2.199</td>
+    <td align="center">2.352</td>
+    <td align="center"><b>5.411</b></td>
+  </tr>
+  <tr>
+    <td align="center">30</td>
+    <td align="center">claudestaner</td>
+    <td align="center">2.228</td>
+    <td align="center">2.331</td>
+    <td align="center"><b>5.423</b></td>
+  </tr>
+  <tr>
+    <td align="center">31</td>
+    <td align="center">uju</td>
+    <td align="center">2.230</td>
+    <td align="center">2.381</td>
+    <td align="center"><b>5.482</b></td>
+  </tr>
+  <tr>
+    <td align="center">32</td>
+    <td align="center">C2M</td>
+    <td align="center">2.310</td>
+    <td align="center">2.368</td>
+    <td align="center"><b>5.567</b></td>
+  </tr>
+  <tr>
+    <td align="center">33</td>
+    <td align="center">QS Labs</td>
+    <td align="center">2.295</td>
+    <td align="center">2.446</td>
+    <td align="center"><b>5.637</b></td>
+  </tr>
+  <tr>
+    <td align="center">34</td>
+    <td align="center">Tom Krugliakov</td>
+    <td align="center">2.364</td>
+    <td align="center">2.453</td>
+    <td align="center"><b>5.730</b></td>
+  </tr>
+  <tr>
+    <td align="center">35</td>
+    <td align="center">YUN_CQ</td>
+    <td align="center">2.307</td>
+    <td align="center">2.557</td>
+    <td align="center"><b>5.778</b></td>
+  </tr>
+  <tr>
+    <td align="center">36</td>
+    <td align="center">liella722</td>
+    <td align="center">2.412</td>
+    <td align="center">2.487</td>
+    <td align="center"><b>5.829</b></td>
+  </tr>
+  <tr>
+    <td align="center">37</td>
+    <td align="center">MKhlystun</td>
+    <td align="center">2.459</td>
+    <td align="center">2.465</td>
+    <td align="center"><b>5.863</b></td>
+  </tr>
+  <tr>
+    <td align="center">38</td>
+    <td align="center">LunarTwin</td>
+    <td align="center">2.536</td>
+    <td align="center">2.673</td>
+    <td align="center"><b>6.195</b></td>
+  </tr>
+  <tr>
+    <td align="center">&ndash;</td>
+    <td align="center">SJTU<sup>&dagger;</sup></td>
+    <td align="center">2.391</td>
+    <td align="center">2.933</td>
+    <td align="center"><b>6.309</b></td>
+  </tr>
+  <tr>
+    <td align="center">39</td>
+    <td align="center">DLMSL</td>
+    <td align="center">2.563</td>
+    <td align="center">2.765</td>
+    <td align="center"><b>6.333</b></td>
+  </tr>
+  <tr>
+    <td align="center">40</td>
+    <td align="center">Zenith</td>
+    <td align="center">2.856</td>
+    <td align="center">2.544</td>
+    <td align="center"><b>6.447</b></td>
+  </tr>
+  <tr>
+    <td align="center">41</td>
+    <td align="center">Dipsyche</td>
+    <td align="center">2.811</td>
+    <td align="center">2.705</td>
+    <td align="center"><b>6.574</b></td>
+  </tr>
+  <tr>
+    <td align="center">42</td>
+    <td align="center">Samson</td>
+    <td align="center">2.738</td>
+    <td align="center">2.860</td>
+    <td align="center"><b>6.660</b></td>
+  </tr>
+  <tr>
+    <td align="center">43</td>
+    <td align="center">XinyiLi</td>
+    <td align="center">2.681</td>
+    <td align="center">2.953</td>
+    <td align="center"><b>6.694</b></td>
+  </tr>
+  <tr>
+    <td align="center">44</td>
+    <td align="center">ECCoLe_lab</td>
+    <td align="center">2.733</td>
+    <td align="center">2.925</td>
+    <td align="center"><b>6.728</b></td>
+  </tr>
+  <tr>
+    <td align="center">45</td>
+    <td align="center">LunarBounce</td>
+    <td align="center">2.783</td>
+    <td align="center">2.917</td>
+    <td align="center"><b>6.781</b></td>
+  </tr>
+  <tr>
+    <td align="center">46</td>
+    <td align="center">Ajou</td>
+    <td align="center">2.715</td>
+    <td align="center">3.036</td>
+    <td align="center"><b>6.830</b></td>
+  </tr>
+  <tr>
+    <td align="center">47</td>
+    <td align="center">CAU_DL_Team5</td>
+    <td align="center">2.811</td>
+    <td align="center">3.050</td>
+    <td align="center"><b>6.965</b></td>
+  </tr>
+  <tr>
+    <td align="center">48</td>
+    <td align="center">AI-RAN OAI</td>
+    <td align="center">3.702</td>
+    <td align="center">4.212</td>
+    <td align="center"><b>9.394</b></td>
   </tr>
 </table>
--->
+
+<p align="center">* Tied final score; the tie was broken by runtime.<br>
+&dagger; Not ranked: exceeded the runtime limit.</p>
 
   <h3 align="center">Results of the Previous Challenges</h3>
 
